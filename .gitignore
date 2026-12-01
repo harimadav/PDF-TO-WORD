@@ -1,12 +1,31 @@
-# Byte-compiled / optimized / DLL files
+# ==========================================
+# PYTHON CACHE
+# ==========================================
 __pycache__/
 *.py[cod]
 *$py.class
-
-# C extensions
 *.so
 
-# Distribution / packaging
+# ==========================================
+# VIRTUAL ENVIRONMENTS
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# PYTHON BUILD & PACKAGING
+# ==========================================
 .Python
 build/
 develop-eggs/
@@ -26,94 +45,84 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# Virtual Environments
-venv/
-.venv/
-env/
-ENV/
-env.bak/
-venv.bak/
-
-# Environment variables & secrets
-.env
-.env.*
-!.env.example
-
-# Temporary uploaded PDFs & generated Word documents
+# ==========================================
+# UPLOADED & GENERATED FILES
+# ==========================================
 uploads/*
 !uploads/.gitkeep
+
 outputs/*
 !outputs/.gitkeep
 
-# Temporary processing files
+output/
+scratch/
+--out/
+
+# ==========================================
+# AI / OCR MODEL CACHE
+# ==========================================
+.paddle_cache/
+
+# ==========================================
+# BACKUPS
+# ==========================================
+backups/
+
+# ==========================================
+# GENERATED REPORTS & TEST OUTPUTS
+# ==========================================
+quality/
+reports/
+tests/samples/_temp_eval_outputs/
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
 *.tmp
 *.temp
 *.swp
 
-# Unit test / coverage reports
+# ==========================================
+# TEST & COVERAGE CACHE
+# ==========================================
 htmlcov/
 .tox/
 .nox/
 .coverage
 .coverage.*
-.cache
+.cache/
+.pytest_cache/
 nosetests.xml
 coverage.xml
 *.cover
 *.py,cover
 .hypothesis/
-.pytest_cache/
 cover/
 
-# IDE & Editor files
+# ==========================================
+# IDE & EDITORS
+# ==========================================
 .idea/
 .vscode/
 *.sublime-project
 *.sublime-workspace
 
-# Operating System files
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
 .DS_Store
 Thumbs.db
 Desktop.ini
 ehthumbs.db
 
 
-# Python cache
-__pycache__/
-*.pyc
-*.pyo
-
-# Virtual environments
-venv/
-.venv/
-
-# Environment variables
-.env
-
-# AI/OCR model cache
-.paddle_cache/
-
-# Backups
-backups/
-
-# Temporary files
-scratch/
---out/
-
-# Generated files
-uploads/
-outputs/
-
-# IDE
-.vscode/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Generated output and evaluation folders
-output/
-quality/
-reports/
+# ==========================================
+# IGNORE ALL TEMPORARY EVALUATION FILES
+# ==========================================
 tests/samples/_temp_eval_outputs/
 
+# Development-only generated script
+tools/p4_visual_diff.py
+
+# Ignore Phase 4 temporary development script
+tools/p4_visual_diff.py
