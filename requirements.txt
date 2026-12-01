@@ -1,0 +1,29 @@
+# ==============================================================================
+# Intelligent PDF-to-Word Converter - Requirements
+# ==============================================================================
+
+# Backend Framework & ASGI Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# PDF Processing & Document Conversion
+pdf2docx>=0.5.13
+PyMuPDF>=1.24.0
+python-docx>=1.1.0
+pdfplumber>=0.11.0
+lxml>=5.0.0
+
+# OCR & Computer Vision / Image Processing
+paddlepaddle>=3.3.0
+paddleocr>=3.7.0
+paddlex[ocr]>=3.7.2
+rapidocr-onnxruntime>=1.4.0
+onnxruntime>=1.19.0
+opencv-contrib-python>=4.10.0
+Pillow>=10.4.0
+numpy>=2.0.0
+
+# Testing & API Client
+pytest>=8.3.0
+httpx>=0.28.0

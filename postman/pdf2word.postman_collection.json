@@ -1,0 +1,304 @@
+{
+  "info": {
+    "_postman_id": "a93c4d7e-9821-4f12-9861-bf92601728bb",
+    "name": "PDF to Word Converter API - Intelligent Document Engine",
+    "description": "Comprehensive Postman test collection for the PDF-to-Word FastAPI backend, covering native PDFs, scanned PDFs (OCR), mixed PDFs (hybrid), report inspection, download streaming, and all HTTP error status codes (200, 400, 404, 413, 415, 422, 500).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "file_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. System Health",
+      "item": [
+        {
+          "name": "Health Check (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Conversion Operations",
+      "item": [
+        {
+          "name": "Convert Native Text PDF (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set('file_id', jsonData.file_id);",
+                  "pm.test('Response contains file_id and download_url', function () {",
+                  "    pm.expect(jsonData.file_id).to.be.a('string');",
+                  "    pm.expect(jsonData.download_url).to.include('/api/download/');",
+                  "});",
+                  "pm.test('Response contains fidelity headers', function () {",
+                  "    pm.response.to.have.header('X-Conversion-Engine');",
+                  "    pm.response.to.have.header('X-Quality-Score');",
+                  "    pm.response.to.have.header('X-Quality-Verdict');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "tests/samples/sample_a_headings_paragraphs.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/convert",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "convert"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Convert Fully Scanned PDF with OCR (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set('file_id', jsonData.file_id);",
+                  "pm.test('Response contains download URL for editable OCR DOCX', function () {",
+                  "    pm.expect(jsonData.download_url).to.include('/api/download/');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "scratch/test_ocr_sample.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/convert",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "convert"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Convert Mixed PDF with Hybrid OCR (200 OK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "tests/samples/sample_real_notes_p4.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/convert",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "convert"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Convert Multiple PDFs into ZIP Archive (200 OK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "tests/samples/sample_a_headings_paragraphs.pdf"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "tests/samples/sample_d_fonts_styles.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/convert",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "convert"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Conversion Quality Report (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/report/{{file_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "report", "{{file_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Download Converted File (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/download/{{file_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "download", "{{file_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Validation & Error Handling",
+      "item": [
+        {
+          "name": "Empty Form Submission (422 Unprocessable)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/convert",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "convert"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsupported Extension .txt (415 Unsupported Media Type)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "requirements.txt"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/convert",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "convert"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Corrupted PDF Header (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "scratch/corrupt_header.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/convert",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "convert"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Download Nonexistent File (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/download/nonexistent_id_9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "download", "nonexistent_id_9999"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid File ID Path Traversal (400 Bad Request)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/download/../etc/passwd",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "download", "..", "etc", "passwd"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

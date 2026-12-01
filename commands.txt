@@ -1,0 +1,18 @@
+NEED TO ACTIVATE VENV:
+
+.\venv\Scripts\Activate.ps1
+
+BACKEND RUN COMMAND:
+
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+
+
+Convert:
+Method: POST
+URL: http://127.0.0.1:8000/api/convert
+Body: form-data → Key: file (type: File) → Select your PDF → click Send.
+Download:
+Method: GET
+URL: http://127.0.0.1:8000/api/download/<file_id>
+Click the dropdown on the Send button → select Send and Download → save .docx.
