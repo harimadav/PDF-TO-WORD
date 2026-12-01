@@ -126,3 +126,10 @@ tools/p4_visual_diff.py
 
 # Ignore Phase 4 temporary development script
 tools/p4_visual_diff.py
+
+
+# ==========================================
+# GENERATED TEST DOCUMENTS
+# ==========================================
+tests/samples/test_*.pdf
+tests/samples/test_*.docx
